@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "primtech:block/wet_brick" },
+    "facing=east": { "model": "primtech:block/wet_brick", "y": 90 },
+    "facing=south": { "model": "primtech:block/wet_brick", "y": 180 },
+    "facing=west": { "model": "primtech:block/wet_brick", "y": 270 }
+  }
+}

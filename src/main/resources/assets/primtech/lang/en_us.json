@@ -1,0 +1,17 @@
+{
+  "itemGroup.primtech": "Example Mod Tab",
+  "block.primtech.example_block": "Example Block",
+  "item.primtech.example_item": "Example Item",
+
+  "primtech.configuration.title": "PrimTech Configs",
+  "primtech.configuration.section.primtech.common.toml": "PrimTech Configs",
+  "primtech.configuration.section.primtech.common.toml.title": "PrimTech Configs",
+  "primtech.configuration.items": "Item List",
+  "primtech.configuration.logDirtBlock": "Log Dirt Block",
+  "primtech.configuration.magicNumberIntroduction": "Magic Number Text",
+  "primtech.configuration.magicNumber": "Magic Number",
+  "item.primtech.sharp_flint": "Sharp Flint",
+  "creativetab.primtech.items": "PrimTech Items",
+  "item.primtech.flint_axe": "Flint Axe",
+  "block.primtech.wet_brick": "Wet Brick"
+}
