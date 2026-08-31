@@ -1,0 +1,8 @@
+{
+  "type": "primtech:air_drying",
+  "input": "primtech:wet_mug",
+  "result": {
+    "id": "primtech:dry_mug"
+  },
+  "maxticks": 60
+}

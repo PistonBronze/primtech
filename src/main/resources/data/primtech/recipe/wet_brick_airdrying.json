@@ -1,0 +1,8 @@
+{
+  "type": "primtech:air_drying",
+  "input": "primtech:wet_brick",
+  "result": {
+    "id": "primtech:dry_brick"
+  },
+  "maxticks": 12000
+}

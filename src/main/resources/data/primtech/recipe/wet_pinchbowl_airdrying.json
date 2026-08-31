@@ -1,0 +1,8 @@
+{
+  "type": "primtech:air_drying",
+  "input": "primtech:wet_pinchbowl",
+  "result": {
+    "id": "primtech:dry_pinchbowl"
+  },
+  "maxticks": 12000
+}

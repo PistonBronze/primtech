@@ -2,8 +2,8 @@
 	"format_version": "26.2",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "primtech:block/wet_brick",
-		"particle": "primtech:block/wet_brick"
+		"0": "primtech:block/wet_clay",
+		"particle": "primtech:block/wet_clay"
 	},
 	"elements": [
 		{

@@ -1,0 +1,8 @@
+{
+  "type": "primtech:air_drying",
+  "input": "primtech:wet_basin",
+  "result": {
+    "id": "primtech:dry_basin"
+  },
+  "maxticks": 60
+}

@@ -1,0 +1,96 @@
+package com.pistonbronze.primtech.block.custom;
+
+import com.pistonbronze.primtech.block.BlockEntities;
+import com.pistonbronze.primtech.block.entity.WetBrickEntity;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SupportType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import javax.annotation.Nullable;
+
+public class WetBrickBlockClass extends HorizontalDirectionalBlock implements EntityBlock {
+    public static final MapCodec<WetBrickBlockClass> CODEC = simpleCodec(WetBrickBlockClass::new);
+
+
+    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(6, 0.00, 4, 10, 3.00, 12);
+
+    public WetBrickBlockClass(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos belowPos = pos.below();
+        return this.canSurviveOn(level, belowPos, level.getBlockState(belowPos));
+    }
+
+    protected boolean canSurviveOn(LevelReader level, BlockPos neightborPos, BlockState neighborState) {
+        return neighborState.isFaceSturdy(level, neightborPos, Direction.UP, SupportType.RIGID);
+    }
+
+    @Override
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new WetBrickEntity(pos, state);
+    }
+
+    private static <E extends BlockEntity, A extends BlockEntity> @Nullable BlockEntityTicker<A> createTickerHelper(
+            BlockEntityType<A> type, BlockEntityType<E> checkedType, BlockEntityTicker<? super E> ticker
+    ) {
+        return checkedType == type ? (BlockEntityTicker<A>) ticker : null;
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide()){
+            return null;
+        }
+        // Return a ticker that routes to your Block Entity's tick method
+        return createTickerHelper(type, BlockEntities.WET_BRICK_ENTITY.get(), WetBrickEntity::tickServer);
+    }
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+        if (!level.isClientSide()){
+            level.destroyBlock(pos, true, entity);
+        }
+        super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
+    }
+}

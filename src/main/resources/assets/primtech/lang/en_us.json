@@ -13,5 +13,12 @@
   "item.primtech.sharp_flint": "Sharp Flint",
   "creativetab.primtech.items": "PrimTech Items",
   "item.primtech.flint_axe": "Flint Axe",
-  "block.primtech.wet_brick": "Wet Brick"
+  "block.primtech.wet_brick": "Wet Brick",
+  "block.primtech.dry_brick": "Dry Brick",
+  "block.primtech.brick_kiln": "Brick Kiln",
+  "block.primtech.iron_bacteria_water": "Iron Bacteria Water",
+  "item.primtech.iron_bacteria_bucket": "Iron Bacteria Water Bucket",
+  "fluid.primtech.iron_bacteria_water": "Iron Bacteria Water",
+  "item.primtech.cracked_brick": "Cracked Brick",
+  "item.primtech.clay_pinchbowl": "Wet Pinchbowl"
 }

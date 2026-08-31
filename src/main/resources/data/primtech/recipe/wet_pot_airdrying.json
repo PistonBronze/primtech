@@ -1,0 +1,8 @@
+{
+  "type": "primtech:air_drying",
+  "input": "primtech:wet_pot",
+  "result": {
+    "id": "primtech:dry_pot"
+  },
+  "maxticks": 60
+}
