@@ -86,7 +86,7 @@ public class WetPot extends HorizontalDirectionalBlock implements EntityBlock {
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.WET_PINCHBOWL_ENTITY.get(), WetPinchbowlEntity::tickServer);
+        return createTickerHelper(type, BlockEntities.WET_POT_ENTITY.get(), WetPinchbowlEntity::tickServer);
     }
 
     @Override
