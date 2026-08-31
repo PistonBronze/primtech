@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:river",
+    "minecraft:forest"
+  ],
+  "features": "primtech:iron_bacteria_lake",
+  "step": "lakes"
+}

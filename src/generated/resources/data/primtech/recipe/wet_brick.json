@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "claywork",
+  "ingredients": [
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "primtech:wet_brick"
+  }
+}
