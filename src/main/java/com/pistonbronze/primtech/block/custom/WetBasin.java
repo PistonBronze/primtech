@@ -2,6 +2,7 @@ package com.pistonbronze.primtech.block.custom;
 
 import com.mojang.serialization.MapCodec;
 import com.pistonbronze.primtech.block.BlockEntities;
+import com.pistonbronze.primtech.block.entity.WetBasinEntity;
 import com.pistonbronze.primtech.block.entity.WetPinchbowlEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -69,7 +70,7 @@ public class WetBasin extends HorizontalDirectionalBlock implements EntityBlock 
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new WetPinchbowlEntity(pos, state);
+        return new WetBasinEntity(pos, state);
     }
 
     private static <E extends BlockEntity, A extends BlockEntity> @Nullable BlockEntityTicker<A> createTickerHelper(

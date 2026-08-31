@@ -1,8 +1,8 @@
 {
   "variants": {
-    "facing=north": { "model": "primtech:block/dry_pinchbowl" },
-    "facing=east": { "model": "primtech:block/dry_pinchbowl", "y": 90 },
-    "facing=south": { "model": "primtech:block/dry_pinchbowl", "y": 180 },
-    "facing=west": { "model": "primtech:block/dry_pinchbowl", "y": 270 }
+    "facing=north": { "model": "primtech:block/wet_mug" },
+    "facing=east": { "model": "primtech:block/wet_mug", "y": 90 },
+    "facing=south": { "model": "primtech:block/wet_mug", "y": 180 },
+    "facing=west": { "model": "primtech:block/wet_mug", "y": 270 }
   }
 }

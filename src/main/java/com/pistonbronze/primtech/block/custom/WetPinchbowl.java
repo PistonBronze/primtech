@@ -30,7 +30,7 @@ public class WetPinchbowl extends HorizontalDirectionalBlock implements EntityBl
     public static final MapCodec<WetPinchbowl> CODEC = simpleCodec(WetPinchbowl::new);
 
 
-    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(5, 0.00, 5, 10, 2.00, 10);
+    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(6, 0.00, 6, 11, 2.00, 11);
 
     public WetPinchbowl(Properties properties) {
         super(properties);
