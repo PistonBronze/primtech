@@ -71,5 +71,12 @@
 				"down": {"uv": [12, 0, 8, 4], "texture": "#0"}
 			}
 		}
-	]
+	],
+	"display": {
+		"gui": {
+			"rotation": [ 45, -225, 0 ],
+			"translation": [ 0, 0, 0 ],
+			"scale": [ 1,1,1 ]
+		}
+	}
 }
