@@ -1,8 +1,8 @@
-package com.pistonbronze.primtech.block.custom;
+package com.pistonbronze.primtech.block.custom.wetpottery;
 
-import com.pistonbronze.primtech.block.BlockEntities;
-import com.pistonbronze.primtech.block.entity.WetBrickEntity;
 import com.mojang.serialization.MapCodec;
+import com.pistonbronze.primtech.block.BlockEntities;
+import com.pistonbronze.primtech.block.entity.WetPinchbowlEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
@@ -25,13 +25,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 
-public class WetBrickBlockClass extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<WetBrickBlockClass> CODEC = simpleCodec(WetBrickBlockClass::new);
+public class WetPinchbowl extends HorizontalDirectionalBlock implements EntityBlock {
+    public static final MapCodec<WetPinchbowl> CODEC = simpleCodec(WetPinchbowl::new);
 
 
-    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(6, 0.00, 4, 10, 3.00, 12);
+    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(6, 0.00, 6, 11, 2.00, 11);
 
-    public WetBrickBlockClass(Properties properties) {
+    public WetPinchbowl(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
@@ -67,7 +67,7 @@ public class WetBrickBlockClass extends HorizontalDirectionalBlock implements En
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new WetBrickEntity(pos, state);
+        return new WetPinchbowlEntity(pos, state);
     }
 
     private static <E extends BlockEntity, A extends BlockEntity> @Nullable BlockEntityTicker<A> createTickerHelper(
@@ -83,7 +83,7 @@ public class WetBrickBlockClass extends HorizontalDirectionalBlock implements En
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.WET_BRICK_ENTITY.get(), WetBrickEntity::tickServer);
+        return createTickerHelper(type, BlockEntities.WET_PINCHBOWL_ENTITY.get(), WetPinchbowlEntity::tickServer);
     }
 
     @Override

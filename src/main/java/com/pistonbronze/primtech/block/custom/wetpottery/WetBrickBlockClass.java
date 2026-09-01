@@ -1,9 +1,8 @@
-package com.pistonbronze.primtech.block.custom;
+package com.pistonbronze.primtech.block.custom.wetpottery;
 
-import com.mojang.serialization.MapCodec;
 import com.pistonbronze.primtech.block.BlockEntities;
-import com.pistonbronze.primtech.block.entity.WetPinchbowlEntity;
-import com.pistonbronze.primtech.block.entity.WetPotEntity;
+import com.pistonbronze.primtech.block.entity.WetBrickEntity;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
@@ -21,20 +20,18 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 
-public class WetPot extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<WetPot> CODEC = simpleCodec(WetPot::new);
+public class WetBrickBlockClass extends HorizontalDirectionalBlock implements EntityBlock {
+    public static final MapCodec<WetBrickBlockClass> CODEC = simpleCodec(WetBrickBlockClass::new);
 
 
-    public static final VoxelShape SHAPE = Shapes.join(HorizontalDirectionalBlock.box(1, 0.00, 1, 15, 16.00, 15), Block.column(12.0, 12.0, 1.0, 16.0), BooleanOp.ONLY_FIRST);
+    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(6, 0.00, 4, 10, 3.00, 12);
 
-    public WetPot(Properties properties) {
+    public WetBrickBlockClass(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
@@ -70,7 +67,7 @@ public class WetPot extends HorizontalDirectionalBlock implements EntityBlock {
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new WetPotEntity(pos, state);
+        return new WetBrickEntity(pos, state);
     }
 
     private static <E extends BlockEntity, A extends BlockEntity> @Nullable BlockEntityTicker<A> createTickerHelper(
@@ -86,7 +83,7 @@ public class WetPot extends HorizontalDirectionalBlock implements EntityBlock {
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.WET_POT_ENTITY.get(), WetPinchbowlEntity::tickServer);
+        return createTickerHelper(type, BlockEntities.WET_BRICK_ENTITY.get(), WetBrickEntity::tickServer);
     }
 
     @Override

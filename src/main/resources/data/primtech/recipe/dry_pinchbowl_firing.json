@@ -1,0 +1,12 @@
+{
+  "type": "primtech:brick_kiln",
+  "input": "primtech:dry_pinchbowl",
+  "result": {
+    "id": "primtech:pinchbowl"
+  },
+  "experience": 3.0,
+  "failure_chance": 50,
+  "failure_result": {
+    "id": "primtech:cracked_brick"
+  }
+}

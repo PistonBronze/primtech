@@ -1,4 +1,4 @@
-package com.pistonbronze.primtech.block.custom;
+package com.pistonbronze.primtech.block.custom.wetpottery;
 
 import com.mojang.serialization.MapCodec;
 import com.pistonbronze.primtech.block.BlockEntities;
@@ -32,7 +32,7 @@ public class WetBasin extends HorizontalDirectionalBlock implements EntityBlock 
     public static final MapCodec<WetBasin> CODEC = simpleCodec(WetBasin::new);
 
 
-    public static final VoxelShape SHAPE = Shapes.join(HorizontalDirectionalBlock.box(0, 0.00, 0, 16, 3.00, 16), Block.column(12.0, 12.0, 1.0, 3.0), BooleanOp.ONLY_FIRST);
+    public static final VoxelShape SHAPE = Shapes.join(HorizontalDirectionalBlock.box(0, 0.00, 0, 16, 6.00, 16), Block.column(13.0, 13.0, 1.0, 16.0), BooleanOp.ONLY_FIRST);
 
     public WetBasin(Properties properties) {
         super(properties);

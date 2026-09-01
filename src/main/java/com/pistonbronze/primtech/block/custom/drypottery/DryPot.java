@@ -1,4 +1,4 @@
-package com.pistonbronze.primtech.block.custom;
+package com.pistonbronze.primtech.block.custom.drypottery;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -14,17 +14,18 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class DryMug extends HorizontalDirectionalBlock {
-    public static final MapCodec<DryMug> CODEC = simpleCodec(DryMug::new);
+public class DryPot extends HorizontalDirectionalBlock {
+    public static final MapCodec<DryPot> CODEC = simpleCodec(DryPot::new);
 
 
-    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(5, 0.00, 5, 10, 2.00, 10);
-
-    public DryMug(Properties properties) {
+    public static final VoxelShape SHAPE = Shapes.join(HorizontalDirectionalBlock.box(1, 0.00, 1, 15, 16.00, 15), Block.column(12.0, 12.0, 1.0, 16.0), BooleanOp.ONLY_FIRST);
+    public DryPot(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }

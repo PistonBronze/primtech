@@ -1,4 +1,4 @@
-package com.pistonbronze.primtech.block.custom;
+package com.pistonbronze.primtech.block.custom.firedpottery;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -20,13 +20,13 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class DryBasin extends HorizontalDirectionalBlock {
-    public static final MapCodec<DryBasin> CODEC = simpleCodec(DryBasin::new);
+public class Basin extends HorizontalDirectionalBlock {
+    public static final MapCodec<Basin> CODEC = simpleCodec(Basin::new);
 
 
-    public static final VoxelShape SHAPE = Shapes.join(HorizontalDirectionalBlock.box(0, 0.00, 0, 16, 3.00, 16), Block.column(12.0, 12.0, 1.0, 3.0), BooleanOp.ONLY_FIRST);
+    public static final VoxelShape SHAPE = Shapes.join(HorizontalDirectionalBlock.box(0, 0.00, 0, 16, 6.00, 16), Block.column(13.0, 13.0, 1.0, 16.0), BooleanOp.ONLY_FIRST);
 
-    public DryBasin(Properties properties) {
+    public Basin(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }

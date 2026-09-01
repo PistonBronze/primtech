@@ -1,8 +1,8 @@
-package com.pistonbronze.primtech.block.custom;
+package com.pistonbronze.primtech.block.custom.wetpottery;
 
 import com.mojang.serialization.MapCodec;
 import com.pistonbronze.primtech.block.BlockEntities;
-import com.pistonbronze.primtech.block.entity.WetBrickEntity;
+import com.pistonbronze.primtech.block.entity.WetMugEntity;
 import com.pistonbronze.primtech.block.entity.WetPinchbowlEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,13 +26,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 
-public class WetPinchbowl extends HorizontalDirectionalBlock implements EntityBlock {
-    public static final MapCodec<WetPinchbowl> CODEC = simpleCodec(WetPinchbowl::new);
+public class WetMug extends HorizontalDirectionalBlock implements EntityBlock {
+    public static final MapCodec<WetMug> CODEC = simpleCodec(WetMug::new);
 
 
-    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(6, 0.00, 6, 11, 2.00, 11);
+    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(5, 0.00, 5, 11, 10.00, 11);
 
-    public WetPinchbowl(Properties properties) {
+    public WetMug(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
@@ -68,7 +68,7 @@ public class WetPinchbowl extends HorizontalDirectionalBlock implements EntityBl
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new WetPinchbowlEntity(pos, state);
+        return new WetMugEntity(pos, state);
     }
 
     private static <E extends BlockEntity, A extends BlockEntity> @Nullable BlockEntityTicker<A> createTickerHelper(
@@ -84,7 +84,7 @@ public class WetPinchbowl extends HorizontalDirectionalBlock implements EntityBl
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.WET_PINCHBOWL_ENTITY.get(), WetPinchbowlEntity::tickServer);
+        return createTickerHelper(type, BlockEntities.WET_MUG_ENTITY.get(), WetPinchbowlEntity::tickServer);
     }
 
     @Override

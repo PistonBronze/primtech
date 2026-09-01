@@ -1,4 +1,4 @@
-package com.pistonbronze.primtech.block.custom;
+package com.pistonbronze.primtech.block.custom.drypottery;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;

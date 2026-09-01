@@ -2,6 +2,12 @@ package com.pistonbronze.primtech.block;
 
 import com.pistonbronze.primtech.PrimTech;
 import com.pistonbronze.primtech.block.custom.*;
+import com.pistonbronze.primtech.block.custom.drypottery.*;
+import com.pistonbronze.primtech.block.custom.firedpottery.Basin;
+import com.pistonbronze.primtech.block.custom.firedpottery.Mug;
+import com.pistonbronze.primtech.block.custom.firedpottery.Pinchbowl;
+import com.pistonbronze.primtech.block.custom.firedpottery.Pot;
+import com.pistonbronze.primtech.block.custom.wetpottery.*;
 import com.pistonbronze.primtech.fluid.ModFluids;
 import com.pistonbronze.primtech.item.ModItems;
 import net.minecraft.world.item.BlockItem;
@@ -40,6 +46,15 @@ public class ModBlocks {
     public static final DeferredBlock<Block> WET_POT = registerBlock("wet_pot", WetPot::new, () -> BlockBehaviour.Properties.of().strength(0.01f, 0.0f));
 
     public static final DeferredBlock<Block> DRY_POT = registerBlock("dry_pot", DryPot::new, () -> BlockBehaviour.Properties.of().strength(0.01f, 0.0f));
+
+    public static final DeferredBlock<Block> PINCHBOWL = registerBlock("pinchbowl", Pinchbowl::new, () -> BlockBehaviour.Properties.of().strength(0.01f, 0.0f));
+
+    public static final DeferredBlock<Block> MUG = registerBlock("mug", Mug::new, () -> BlockBehaviour.Properties.of().strength(0.01f, 0.0f));
+
+    public static final DeferredBlock<Block> BASIN = registerBlock("basin", Basin::new, () -> BlockBehaviour.Properties.of().strength(0.01f, 0.0f));
+
+    public static final DeferredBlock<Block> POT = registerBlock("pot", Pot::new, () -> BlockBehaviour.Properties.of().strength(0.01f, 0.0f));
+
 
     public static final DeferredBlock<LiquidBlock> IRON_BACTERIA_WATER = registerBlock("iron_bacteria_water", properties -> new LiquidBlock(ModFluids.IRON_BACTERIA_WATER.get(), properties), () -> BlockBehaviour.Properties.of()
             .liquid()

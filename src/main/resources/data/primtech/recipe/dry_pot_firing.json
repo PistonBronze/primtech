@@ -1,0 +1,12 @@
+{
+  "type": "primtech:brick_kiln",
+  "input": "primtech:dry_pot",
+  "result": {
+    "id": "primtech:pot"
+  },
+  "experience": 3.0,
+  "failure_chance": 50,
+  "failure_result": {
+    "id": "primtech:cracked_brick"
+  }
+}
