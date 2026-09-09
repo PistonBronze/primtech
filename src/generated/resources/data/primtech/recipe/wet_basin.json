@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "primtech:clay_segment",
+    "M": "primtech:wet_mug"
+  },
+  "pattern": [
+    "MCM"
+  ],
+  "result": {
+    "id": "primtech:wet_basin"
+  }
+}

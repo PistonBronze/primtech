@@ -1,9 +1,9 @@
 package com.pistonbronze.primtech.block.custom.wetpottery;
 
 import com.mojang.serialization.MapCodec;
-import com.pistonbronze.primtech.block.BlockEntities;
-import com.pistonbronze.primtech.block.entity.WetBasinEntity;
-import com.pistonbronze.primtech.block.entity.WetPinchbowlEntity;
+import com.pistonbronze.primtech.block.ModBlockEntities;
+import com.pistonbronze.primtech.block.entity.DryableBlocks.WetBasinEntity;
+import com.pistonbronze.primtech.block.entity.DryableBlocks.WetPinchbowlEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
@@ -86,7 +86,7 @@ public class WetBasin extends HorizontalDirectionalBlock implements EntityBlock 
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.WET_BASIN_ENTITY.get(), WetPinchbowlEntity::tickServer);
+        return createTickerHelper(type, ModBlockEntities.WET_BASIN_ENTITY.get(), WetPinchbowlEntity::tickServer);
     }
 
     @Override

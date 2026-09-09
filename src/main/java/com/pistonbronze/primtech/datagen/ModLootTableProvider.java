@@ -23,6 +23,17 @@ public class ModLootTableProvider extends BlockLootSubProvider {
         this.add(ModBlocks.BRICK_KILN.get(), createSingleItemTable(ModBlocks.DRY_BRICK.get(), ConstantValue.exactly(12.0F)));
         this.add(ModBlocks.WET_PINCHBOWL.get(), createSingleItemTable(Items.CLAY_BALL, ConstantValue.exactly(4.0f)));
         dropSelf(ModBlocks.DRY_PINCHBOWL.get());
+        this.add(ModBlocks.WET_MUG.get(), createSingleItemTable(Items.CLAY_BALL, ConstantValue.exactly(8.0f)));
+        dropSelf(ModBlocks.DRY_MUG.get());
+        this.add(ModBlocks.WET_BASIN.get(), createSingleItemTable(Items.CLAY_BALL, ConstantValue.exactly(18.0f)));
+        dropSelf(ModBlocks.DRY_BASIN.get());
+        this.add(ModBlocks.WET_POT.get(), createSingleItemTable(Items.CLAY_BALL, ConstantValue.exactly(34.0f)));
+        dropSelf(ModBlocks.DRY_POT.get());
+        dropSelf(ModBlocks.PINCHBOWL.get());
+        dropSelf(ModBlocks.MUG.get());
+        dropSelf(ModBlocks.BASIN.get());
+        dropSelf(ModBlocks.POT.get());
+
     }
 
 

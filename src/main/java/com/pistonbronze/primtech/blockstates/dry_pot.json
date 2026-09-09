@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "primtech:block/dry_pot" },
+    "facing=east": { "model": "primtech:block/dry_pot", "y": 90 },
+    "facing=south": { "model": "primtech:block/dry_pot", "y": 180 },
+    "facing=west": { "model": "primtech:block/dry_pot", "y": 270 }
+  }
+}

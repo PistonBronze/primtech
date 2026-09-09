@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "minecraft:clay_ball"
+  },
+  "pattern": [
+    "CC"
+  ],
+  "result": {
+    "id": "primtech:clay_segment"
+  }
+}

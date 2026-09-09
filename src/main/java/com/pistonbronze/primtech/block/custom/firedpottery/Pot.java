@@ -1,28 +1,38 @@
 package com.pistonbronze.primtech.block.custom.firedpottery;
 
 import com.mojang.serialization.MapCodec;
+import com.pistonbronze.primtech.block.entity.PotEntity;
+import com.pistonbronze.primtech.datacomps.ModDataComponents;
+import com.pistonbronze.primtech.datacomps.custom.FluidHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class Pot extends HorizontalDirectionalBlock {
-    public static final MapCodec<Pot> CODEC = simpleCodec(Pot::new);
 
+public class Pot extends HorizontalDirectionalBlock implements EntityBlock {
+    public static final MapCodec<Pot> CODEC = simpleCodec(Pot::new);
 
     public static final VoxelShape SHAPE = Shapes.join(HorizontalDirectionalBlock.box(1, 0.00, 1, 15, 16.00, 15), Block.column(12.0, 12.0, 1.0, 16.0), BooleanOp.ONLY_FIRST);
     public Pot(Properties properties) {
@@ -73,5 +83,25 @@ public class Pot extends HorizontalDirectionalBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+        return new PotEntity(blockPos, blockState);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!level.isClientSide()) {
+            if (itemStack.has(ModDataComponents.FLUID_CONTENTS) && itemStack.get(ModDataComponents.FLUID_CONTENTS).getAmount() >= 50) {
+                var blockEntity = level.getBlockEntity(pos);
+                if (blockEntity instanceof PotEntity potEntity && !potEntity.isFull()){
+                    itemStack.set(ModDataComponents.FLUID_CONTENTS.get(), new FluidHolder(itemStack.get(ModDataComponents.FLUID_CONTENTS).fluid(), itemStack.get(ModDataComponents.FLUID_CONTENTS).amount() - 50, itemStack.get(ModDataComponents.FLUID_CONTENTS).max()));
+                     potEntity.pourInAmount(50, itemStack.get(ModDataComponents.FLUID_CONTENTS).fluid());
+                     return InteractionResult.SUCCESS;
+                }
+            }
+        }
+        return InteractionResult.PASS;
     }
 }

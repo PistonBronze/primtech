@@ -1,12 +1,22 @@
 package com.pistonbronze.primtech;
 
+import com.pistonbronze.primtech.block.ModBlockEntities;
+import com.pistonbronze.primtech.block.entity.FluidContainerEntity;
+import com.pistonbronze.primtech.block.entity.renderer.FluidContainerRenderer;
+import com.pistonbronze.primtech.client.RenderUtil;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -23,9 +33,15 @@ public class PrimTechClient {
     }
 
     @SubscribeEvent
-    static void onClientSetup(FMLClientSetupEvent event) {
-        // Some client setup code
-        PrimTech.LOGGER.info("HELLO FROM CLIENT SETUP");
-        PrimTech.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+    public static void registerBER(EntityRenderersEvent.RegisterRenderers event){
+        event.registerBlockEntityRenderer(ModBlockEntities.POT_ENTITY.get(), FluidContainerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BASIN_ENTITY.get(), FluidContainerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.MUG_ENTITY.get(), FluidContainerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.PINCHBOWL_ENTITY.get(), FluidContainerRenderer::new);
+    }
+
+    @SubscribeEvent
+    private static void addClientReloadListeners(AddClientReloadListenersEvent event) {
+        event.addListener(PrimTech.loc("render_util"), (ResourceManagerReloadListener) _ -> RenderUtil.reload());
     }
 }

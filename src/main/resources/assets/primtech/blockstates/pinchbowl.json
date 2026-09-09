@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "primtech:block/pinchbowl" },
+    "facing=east": { "model": "primtech:block/pinchbowl", "y": 90 },
+    "facing=south": { "model": "primtech:block/pinchbowl", "y": 180 },
+    "facing=west": { "model": "primtech:block/pinchbowl", "y": 270 }
+  }
+}

@@ -1,6 +1,6 @@
 package com.pistonbronze.primtech.block.entity;
 
-import com.pistonbronze.primtech.block.BlockEntities;
+import com.pistonbronze.primtech.block.ModBlockEntities;
 import com.pistonbronze.primtech.recipe.types.BrickKilnRecipe;
 import com.pistonbronze.primtech.recipe.types.BrickKilnRecipeInput;
 import com.pistonbronze.primtech.recipe.ModRecipes;
@@ -37,7 +37,6 @@ import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.Random;
 
 public class BrickKilnEntity extends BlockEntity implements MenuProvider {
     public final ItemStacksResourceHandler itemHandler = new ItemStacksResourceHandler(10){
@@ -51,7 +50,7 @@ public class BrickKilnEntity extends BlockEntity implements MenuProvider {
         @Override
         public boolean isValid(int index, ItemResource resource){
             return switch(index){
-                case 0 -> resource.is(Items.OAK_LOG) || resource.is(Tags.Items.STRIPPED_LOGS);
+                case 0 -> resource.is(ItemTags.LOGS_THAT_BURN) || resource.is(Tags.Items.STRIPPED_LOGS);
                 case 1 -> false;
                 default -> true;
             };
@@ -71,11 +70,11 @@ public class BrickKilnEntity extends BlockEntity implements MenuProvider {
 
     protected final ContainerData data;
     private int fuel_progress = 0;
-    private int max_fuel_progress = 60;
+    private int max_fuel_progress = 12;
     private boolean recipeStarted = false;
 
     public BrickKilnEntity(BlockPos pos, BlockState state) {
-        super(BlockEntities.BRICK_KILN_ENTITY.get(), pos, state);
+        super(ModBlockEntities.BRICK_KILN_ENTITY.get(), pos, state);
         data = new ContainerData() {
             @Override
             public int get(int i) {
@@ -107,7 +106,7 @@ public class BrickKilnEntity extends BlockEntity implements MenuProvider {
 
         itemHandler.deserialize(input);
         fuel_progress = input.getIntOr("brick_kiln.progress", 0);
-        max_fuel_progress = input.getIntOr("brick_kiln.max_progress", 6000);
+        max_fuel_progress = input.getIntOr("brick_kiln.max_progress", 12000);
     }
 
     @Override

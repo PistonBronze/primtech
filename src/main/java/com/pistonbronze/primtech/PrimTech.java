@@ -1,8 +1,9 @@
 package com.pistonbronze.primtech;
 
 import com.pistonbronze.primtech.block.ModBlocks;
-import com.pistonbronze.primtech.block.BlockEntities;
+import com.pistonbronze.primtech.block.ModBlockEntities;
 import com.pistonbronze.primtech.creativemodetab.ModCreativeModTab;
+import com.pistonbronze.primtech.datacomps.ModDataComponents;
 import com.pistonbronze.primtech.fluid.ModFluidTypes;
 import com.pistonbronze.primtech.fluid.ModFluids;
 import com.pistonbronze.primtech.item.ModItems;
@@ -47,11 +48,13 @@ public class PrimTech {
 
         ModBlocks.register(modEventBus);
 
-        BlockEntities.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
 
         ModMenuTypes.register(modEventBus);
 
         ModRecipes.register(modEventBus);
+
+        ModDataComponents.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (PrimTech) to respond directly to events.
@@ -88,4 +91,7 @@ public class PrimTech {
         return Identifier.fromNamespaceAndPath(MODID, str);
     }
 
+    public static Identifier loc(String menuProperty) {
+        return Identifier.fromNamespaceAndPath(MODID, menuProperty);
+    }
 }

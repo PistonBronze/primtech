@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "primtech:fluid_contents"
+              ],
+              "source": "block_entity"
+            }
+          ],
+          "name": "primtech:pot"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "primtech:blocks/pot"
+}

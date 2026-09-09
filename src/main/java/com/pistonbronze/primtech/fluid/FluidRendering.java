@@ -9,6 +9,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
+import net.neoforged.neoforge.client.fluid.FluidTintSources;
 
 @EventBusSubscriber(modid = PrimTech.MODID, value = Dist.CLIENT)
 public class FluidRendering {
@@ -18,7 +20,7 @@ public class FluidRendering {
                         new Material(Identifier.fromNamespaceAndPath("minecraft", "block/water_still")),
                         new Material(Identifier.fromNamespaceAndPath("minecraft", "block/water_flow")),
                         new Material(Identifier.fromNamespaceAndPath("minecraft", "block/water_overlay")),
-                        IronBacteriaTintSource.INSTANCE,
+                        FluidTintSources.constant(0xffbf401d),
                         null),
                 ModFluids.IRON_BACTERIA_WATER,
                 ModFluids.FLOWING_IRON_BACTERIA_WATER

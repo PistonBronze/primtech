@@ -30,6 +30,10 @@ public class ModCreativeModTab {
                         output.accept(ModBlocks.WET_MUG);
                         output.accept(ModBlocks.WET_BASIN);
                         output.accept(ModBlocks.WET_POT);
+                        output.accept(ModBlocks.POT);
+                        output.accept(ModBlocks.BASIN);
+                        output.accept(ModBlocks.MUG);
+                        output.accept(ModBlocks.PINCHBOWL);
 
                     }).build());
 

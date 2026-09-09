@@ -1,6 +1,6 @@
 package com.pistonbronze.primtech.block.custom;
 
-import com.pistonbronze.primtech.block.BlockEntities;
+import com.pistonbronze.primtech.block.ModBlockEntities;
 import com.pistonbronze.primtech.block.entity.BrickKilnEntity;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -91,7 +91,7 @@ public class BrickKiln extends HorizontalDirectionalBlock implements EntityBlock
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.BRICK_KILN_ENTITY.get(), (blockLevel, blockPos, blockState, blockEntity) -> blockEntity.tick(blockLevel, blockPos, blockState));
+        return createTickerHelper(type, ModBlockEntities.BRICK_KILN_ENTITY.get(), (blockLevel, blockPos, blockState, blockEntity) -> blockEntity.tick(blockLevel, blockPos, blockState));
     }
 
     @Override
@@ -114,8 +114,8 @@ public class BrickKiln extends HorizontalDirectionalBlock implements EntityBlock
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest, FluidState fluid) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof BrickKilnEntity growthChamberBlockEntity) {
-                growthChamberBlockEntity.drops();
+        if (blockEntity instanceof BrickKilnEntity brickKilnBlockEntity) {
+            brickKilnBlockEntity.drops();
         }
 
         return super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);

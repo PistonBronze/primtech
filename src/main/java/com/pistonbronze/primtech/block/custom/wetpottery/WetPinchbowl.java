@@ -1,8 +1,8 @@
 package com.pistonbronze.primtech.block.custom.wetpottery;
 
 import com.mojang.serialization.MapCodec;
-import com.pistonbronze.primtech.block.BlockEntities;
-import com.pistonbronze.primtech.block.entity.WetPinchbowlEntity;
+import com.pistonbronze.primtech.block.ModBlockEntities;
+import com.pistonbronze.primtech.block.entity.DryableBlocks.WetPinchbowlEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
@@ -29,7 +29,7 @@ public class WetPinchbowl extends HorizontalDirectionalBlock implements EntityBl
     public static final MapCodec<WetPinchbowl> CODEC = simpleCodec(WetPinchbowl::new);
 
 
-    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(6, 0.00, 6, 11, 2.00, 11);
+    public static final VoxelShape SHAPE = HorizontalDirectionalBlock.box(5, 0.00, 5, 11, 3.00, 11);
 
     public WetPinchbowl(Properties properties) {
         super(properties);
@@ -83,7 +83,7 @@ public class WetPinchbowl extends HorizontalDirectionalBlock implements EntityBl
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.WET_PINCHBOWL_ENTITY.get(), WetPinchbowlEntity::tickServer);
+        return createTickerHelper(type, ModBlockEntities.WET_PINCHBOWL_ENTITY.get(), WetPinchbowlEntity::tickServer);
     }
 
     @Override

@@ -1,7 +1,7 @@
 package com.pistonbronze.primtech.block.custom.wetpottery;
 
-import com.pistonbronze.primtech.block.BlockEntities;
-import com.pistonbronze.primtech.block.entity.WetBrickEntity;
+import com.pistonbronze.primtech.block.ModBlockEntities;
+import com.pistonbronze.primtech.block.entity.DryableBlocks.WetBrickEntity;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -83,7 +83,7 @@ public class WetBrickBlockClass extends HorizontalDirectionalBlock implements En
             return null;
         }
         // Return a ticker that routes to your Block Entity's tick method
-        return createTickerHelper(type, BlockEntities.WET_BRICK_ENTITY.get(), WetBrickEntity::tickServer);
+        return createTickerHelper(type, ModBlockEntities.WET_BRICK_ENTITY.get(), WetBrickEntity::tickServer);
     }
 
     @Override

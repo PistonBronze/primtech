@@ -19,7 +19,7 @@ public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
         super(output, PrimTech.MODID);
     }
-
+/*
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels){
         itemModels.generateFlatItem(ModItems.SHARP_FLINT.get(), ModelTemplates.FLAT_ITEM);
@@ -42,5 +42,5 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createNonTemplateModelBlock(ModBlocks.DRY_BRICK.get());
         blockModels.createNonTemplateModelBlock(ModBlocks.BRICK_KILN.get());
         blockModels.createNonTemplateModelBlock(ModBlocks.IRON_BACTERIA_WATER.get());
-    }
+    }*/
 }
